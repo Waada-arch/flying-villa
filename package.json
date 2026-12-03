@@ -27,7 +27,8 @@
     "recharts": "^3.9.1",
     "tailwind-merge": "^2.5.5",
     "three": "^0.170.0",
-    "uuid": "^11.0.3"
+    "uuid": "^11.0.3",
+    "zod": "^4.5.4"
   },
   "devDependencies": {
     "@types/node": "^22.10.1",

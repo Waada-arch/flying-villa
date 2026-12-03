@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BarChart3, LogOut, GraduationCap, ArrowDown, Shield } from 'lucide-react';
+import { BarChart3, LogOut, GraduationCap, ArrowDown, Shield, Headphones } from 'lucide-react';
 
 import { getSession, logout as logoutUser, type VillaUser, isAdmin } from '@/utils/auth';
 import { useProgress } from '@/hooks/useProgress';
@@ -17,6 +17,7 @@ import CertificateRoom from '@/components/certificate/CertificateRoom';
 import AIAssistant from '@/components/ui/AIAssistant';
 import StudentDashboard from '@/components/dashboard/StudentDashboard';
 import HologramText from '@/components/ui/HologramText';
+import CustomerServicePage from '@/components/feedback/CustomerServicePage';
 
 
 // Dynamic import for the heavy 3D scene — prevents SSR issues
@@ -46,6 +47,7 @@ export default function HomePage() {
 
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [showProgressDashboard, setShowProgressDashboard] = useState(false);
+  const [showCustomerService, setShowCustomerService] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -285,6 +287,15 @@ export default function HomePage() {
                 <span className="hidden md:inline">Dashboard ({overallProgress}%)</span>
               </button>
 
+              {/* Customer Service Button */}
+              <button
+                onClick={() => setShowCustomerService(true)}
+                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/60 hover:text-white text-xs transition-all backdrop-blur-md border border-white/5 cursor-pointer"
+              >
+                <Headphones className="w-4 h-4" />
+                <span className="hidden md:inline">Support</span>
+              </button>
+
 
               {/* User Badge */}
               <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 backdrop-blur-md border border-white/5 text-xs text-white/60">
@@ -372,6 +383,17 @@ export default function HomePage() {
                 userEmail={user.email}
                 isOpen={showProgressDashboard}
                 onClose={() => setShowProgressDashboard(false)}
+              />
+            )}
+          </AnimatePresence>
+
+          {/* ---- Customer Service / Feedback Modal ---- */}
+          <AnimatePresence>
+            {showCustomerService && user && (
+              <CustomerServicePage
+                userName={user.displayName}
+                userEmail={user.email}
+                onBack={() => setShowCustomerService(false)}
               />
             )}
           </AnimatePresence>
